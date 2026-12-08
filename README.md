@@ -11,4 +11,4 @@ It contains the code for the calculation from the composites, the calculation of
 gian.baumm@students.unibe.ch\
 salome.gerber@students.unibe.ch
 ## manual (where to find what in the code)
-The code has many notes which should help to find every part of the analysis. It is saved in file Prec_var_Australia_vs_ENSO.R.
+The code has many notes which should help to find every part of the analysis. It is saved in file Prec_var_Australia_vs_ENSO.R. The plots are in the plots folder.
