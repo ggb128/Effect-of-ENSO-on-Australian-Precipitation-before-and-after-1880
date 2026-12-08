@@ -2,14 +2,14 @@ library(ncdf4)
 library(maps)
 library(abind)
 library(RColorBrewer)
-
+#ModE-RA data
 f1 <- nc_open("C:/Users/Gian/OneDrive/Desktop/Climate Science Master/climatology III/ModE-RA_ensmean_totprec_abs_1420-2009.nc")
 f2 <- nc_open("C:/Users/Gian/OneDrive/Desktop/Climate Science Master/climatology III/ModE-RA_ensmean_temp2_abs_1420-2009.nc")
 
-#####Analysis before 1880######
+#####Analysis before 1880###### 
 yr_before <- c(1421:1880)
 nyr <- length(yr_before)
-#Calculate the Nino3.4 index
+#Calculate the Nino3.4 index for the years 1421-1880
 temp.jfmam <- array(NA, dim=c(length(lon),length(lat),nyr))
 
 for (i in 1:nyr) {
@@ -28,7 +28,7 @@ lanina_years <- yr_before[idx<(-1.5)]
 elnino_years <- yr_before[idx>1.5]
 
 
-#for the precipitation data f1
+#overview for the precipitation data f1
 f1$dim
 length(f1$dim)
 f1$dim[[1]]
@@ -42,10 +42,10 @@ lat <- f1$dim[[3]]$vals
 
 
 
-#ENSO max in australia
+#ENSO max in australia (its from September to November)
 prec.son <- array(NA, dim=c(length(lon),length(lat),nyr))
 
-#ENSO min in australia
+#ENSO min in australia (its from June to August)
 prec.jja <- array(NA, dim=c(length(lon),length(lat),nyr))
 
 for (i in 1:nyr) {
@@ -93,7 +93,7 @@ anom.LaNina.prec.jja <- comp.LaNina.prec.jja-ref.prec.jja
 diff.prec.son <- comp.ElNino.prec.son-comp.LaNina.prec.son
 diff.prec.jja <- comp.ElNino.prec.jja-comp.LaNina.prec.jja
 
-
+#We dont want to include the data which is near to the equator in the colourbar. Otherwise we would not see the patterns in australia.
 Australia_x <- which(lon >=110 & lon <= 155)
 Australia_y <- which(lat >=-45 & lat <= -10)
 Australia_y_bound <- which(lat >=-45 & lat <= -15)
